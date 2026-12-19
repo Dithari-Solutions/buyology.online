@@ -3,6 +3,15 @@
 <html data-wf-page="6858bfeddb0f8dcba0fa4a3f" data-wf-site="6858bfeddb0f8dcba0fa4988" data-wf-status="1" lang="en">
 
 <head>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start': new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-TTR64XHD');</script>
+    <!-- End Google Tag Manager -->
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17086664526"></script>
     <script>
@@ -52,6 +61,10 @@
 </head>
 
 <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TTR64XHD" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <div data-wf--main-navbar--variant="base" data-animation="default" data-collapse="medium" data-duration="400"
         data-easing="ease" data-easing2="ease" role="banner" class="navbar-white w-nav">
         <div class="navbar-component">
@@ -69,6 +82,9 @@
                 </a><a href="/about" class="secondary-button is-navbar w-inline-block">
                     <div class="text-size-small violet">About</div>
                     <div class="text-size-small violet">About</div>
+                </a><a href="/blog" class="secondary-button is-navbar w-inline-block">
+                    <div class="text-size-small violet">Blog</div>
+                    <div class="text-size-small violet">Blog</div>
                 </a></div>
             <div class="navbar-left_content"><a href="/partner-with-us"
                     class="navbar-link partner-with-us w-inline-block">
@@ -91,6 +107,8 @@
                     <div class="text-size-small dropdown-item">Services</div>
                 </a><a href="/about" class="dropdown-item is-navbar w-inline-block">
                     <div class="text-size-small dropdown-item">About</div>
+                </a><a href="/blog" class="dropdown-item is-navbar w-inline-block">
+                    <div class="text-size-small dropdown-item">Blog</div>
                 </a>
                 <div class="nav-cta"><a href="/partner-with-us" class="navbar-link partner-with-us w-inline-block">
                         <div class="text-block-2">Partner With Us</div>
@@ -145,6 +163,8 @@
                                     class="form" action="https://formsubmit.co/support@buyology.online"
                                     data-wf-page-id="6858bfeddb0f8dcba0fa4a3f"
                                     data-wf-element-id="3489cf26-6399-f814-226d-9c867f4a3249">
+                                    <!-- After a successful submission FormSubmit sends the visitor back here -->
+                                    <input type="hidden" name="_next" value="https://buyology.online/contact?sent=1" />
                                     <!-- Services -->
                                     <div class="form-fields_component is-checkbox">
                                         <div class="font-grotesk"><label
@@ -434,6 +454,9 @@
                                         <div class="text-size-regular">Services<br /></div>
                                     </a><a href="/partner-with-us" class="footer-links w-inline-block">
                                         <div class="text-size-regular">Partner With Us</div>
+                                    </a><a href="/blog"
+                                        class="footer-links w-inline-block">
+                                        <div class="text-size-regular">Blog</div>
                                     </a><a href="/contact" aria-current="page"
                                         class="footer-links w-inline-block w--current">
                                         <div class="text-size-regular">Contact</div>
@@ -618,6 +641,23 @@
 
 
         });
+    </script>
+    <script>
+        // FormSubmit redirects to /contact?sent=1 (the form's _next field) only once the submission is accepted.
+        if (new URLSearchParams(window.location.search).get('sent') === '1') {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                event: 'lead_form_success'
+            });
+
+            var sentForm = document.getElementById('email-form');
+            var sentMessage = sentForm.parentNode.querySelector('.w-form-done');
+            sentForm.style.display = 'none';
+            sentMessage.style.display = 'block';
+
+            // Drop ?sent=1 so a refresh or a shared link does not count the same lead again.
+            window.history.replaceState(null, '', window.location.pathname);
+        }
     </script>
 </body>
 

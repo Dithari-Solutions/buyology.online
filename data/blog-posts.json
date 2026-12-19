@@ -1,0 +1,80 @@
+{
+  "posts": [
+    {
+      "slug": "how-to-check-a-refurbished-laptop",
+      "title": "How to check a refurbished laptop before you buy",
+      "category": "Buying guide",
+      "excerpt": "Ten minutes at the counter tells you most of what you need to know. Here is what to look at, and in what order.",
+      "image": "images/untitled-20design-20-45-p-1080.png",
+      "imageAlt": "A laptop, a tablet and a phone on a violet background",
+      "publishedAt": "2026-12-19",
+      "body": [
+        { "type": "paragraph", "text": "A refurbished laptop has already had one owner, so it is fair to ask how it was treated. You do not need special tools to find out. Switch it on, sit with it for ten minutes and work through this list." },
+        { "type": "heading", "text": "Start with the battery" },
+        { "type": "paragraph", "text": "The battery is the part that wears out first. Both Windows and macOS can tell you how much of it is left." },
+        { "type": "list", "items": [
+          "On Windows, open Command Prompt and run powercfg /batteryreport. Compare the full charge capacity with the design capacity.",
+          "On a Mac, open System Settings, then Battery, and look at Battery Health.",
+          "Ask whether the battery was replaced during refurbishment."
+        ] },
+        { "type": "heading", "text": "Test everything you will touch" },
+        { "type": "paragraph", "text": "Type a full sentence on the keyboard, including the number row. Move the cursor to each corner with the trackpad. Plug something into every port. Open the camera and record a few seconds of sound." },
+        { "type": "heading", "text": "Look at the screen twice" },
+        { "type": "paragraph", "text": "First with a white page open, then with a black one. White shows stains and dim corners. Black shows light leaking in from the edges. Small marks on the lid do not affect how the laptop works, but marks on the screen will bother you every day." },
+        { "type": "heading", "text": "Make sure it is really yours" },
+        { "type": "paragraph", "text": "The laptop should start at the setup screen, with no account from a previous owner. If it asks for someone else's password or is managed by a company, do not take it home until that is removed." },
+        { "type": "heading", "text": "Get the warranty in writing" },
+        { "type": "paragraph", "text": "Ask how long the cover lasts, what it includes and where you bring the laptop if something goes wrong. Refurbished devices from Buyology come with a 1-year warranty." }
+      ]
+    },
+    {
+      "slug": "new-used-or-refurbished",
+      "title": "New, used or refurbished: what is the difference?",
+      "category": "Refurbished tech",
+      "excerpt": "The three words are often mixed up, and the gap between them is bigger than the price tag suggests.",
+      "image": "images/a-hyper-realistic-image-showcasing-the-c_twvzr_svrzwxdtw_ntkfeq_mq5ns4hqrn2pd_cuiexcfw-201.png",
+      "imageAlt": "A hand putting a coin into a yellow piggy bank surrounded by laptops, earbuds and a smartwatch",
+      "publishedAt": "2026-12-19",
+      "body": [
+        { "type": "paragraph", "text": "Two laptops can look identical on a shelf and have very different stories behind them. Knowing which word applies tells you what you are paying for." },
+        { "type": "heading", "text": "New" },
+        { "type": "paragraph", "text": "Nobody has used it. You pay the full price, and you get the latest model and the manufacturer's warranty." },
+        { "type": "heading", "text": "Used" },
+        { "type": "paragraph", "text": "It is sold in the condition the last owner left it. It may be a bargain, but usually nobody has tested it, and there is often no warranty if it stops working next week." },
+        { "type": "heading", "text": "Refurbished" },
+        { "type": "paragraph", "text": "It had an owner before, and then it was inspected, cleaned, repaired where needed and tested before going back on sale. You pay less than new, and a good seller stands behind it with a warranty." },
+        { "type": "heading", "text": "Which one suits you?" },
+        { "type": "list", "items": [
+          "Choose new if you need the very latest features or plan to keep the device as long as possible.",
+          "Choose refurbished if you want a reliable device for work or study and would rather spend less.",
+          "Choose used only if you can test it yourself and can accept the risk."
+        ] },
+        { "type": "paragraph", "text": "Refurbished has one more advantage. A device that stays in use is one that did not become waste, and one that did not have to be built from scratch." }
+      ]
+    },
+    {
+      "slug": "laptop-battery-habits",
+      "title": "Five habits that keep a laptop battery healthy",
+      "category": "Device care",
+      "excerpt": "Every battery ages. These small changes slow it down, and none of them cost anything.",
+      "image": "images/buyology-20care-20-1-p-1080.png",
+      "imageAlt": "A technician working on an open laptop at a violet workbench with tools",
+      "publishedAt": "2026-12-19",
+      "body": [
+        { "type": "paragraph", "text": "Laptop batteries lose capacity with age, with use and above all with heat. You cannot stop that, but you can slow it down." },
+        { "type": "heading", "text": "1. Keep it cool" },
+        { "type": "paragraph", "text": "Never leave a laptop in a parked car, especially in a Gulf summer. Use it on a desk rather than a cushion, so the vents can breathe." },
+        { "type": "heading", "text": "2. Avoid the extremes" },
+        { "type": "paragraph", "text": "Batteries are happiest between roughly 20% and 80%. You do not need to watch the number all day. Just avoid running it flat as a routine." },
+        { "type": "heading", "text": "3. Turn on the charge limit" },
+        { "type": "paragraph", "text": "If your laptop spends most of its life plugged in, look in its battery settings for an option that stops charging at around 80%. Many recent models have one." },
+        { "type": "heading", "text": "4. Use the right charger" },
+        { "type": "paragraph", "text": "Use the original charger, or a certified one with the same power rating. Cheap chargers can run hot and deliver uneven power." },
+        { "type": "heading", "text": "5. Store it half full" },
+        { "type": "paragraph", "text": "Putting a laptop away for a few months? Charge it to about half, shut it down and keep it somewhere cool and dry." },
+        { "type": "heading", "text": "When to have it checked" },
+        { "type": "paragraph", "text": "If the laptop switches off with charge still showing, or the case or trackpad starts to bulge, stop using it and bring it in. A swollen battery is a safety problem and should be replaced by a technician." }
+      ]
+    }
+  ]
+}
