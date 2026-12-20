@@ -2,11 +2,12 @@
 
 Page files live next to this script. The articles, the SEO tags, robots.txt and the sitemap come from
 buyology-landing-backend. If that service is down, visitors still get every page, with the tags and text
-that are written in the files.
+that are written in the files, and search engines get a sitemap of these files.
 
 Settings (environment variables):
   PORT         port to listen on                        (default 9080)
   CONTENT_URL  address of buyology-landing-backend      (default http://127.0.0.1:4005)
+  SITE_URL     public address of this site              (default https://buyology.online)
 """
 
 import json
@@ -14,6 +15,7 @@ import os
 import re
 import time
 from functools import partial
+from html import escape
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
@@ -25,6 +27,7 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parent
 PORT = int(os.environ.get("PORT", "9080"))
 CONTENT_URL = os.environ.get("CONTENT_URL", "http://127.0.0.1:4005").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://buyology.online").rstrip("/")
 
 FRESH_SECONDS = 30       # how long an answer is used before asking again
 KEEP_SECONDS = 24 * 3600  # how long an old answer is used while the service is down
@@ -33,6 +36,7 @@ TIMEOUT_SECONDS = 3
 MAX_CACHED = 1000
 
 MAIN_CONTENT = re.compile(r"<!-- content:start -->.*?<!-- content:end -->", re.S)
+NOINDEX = re.compile(r"<meta\b[^>]*\bname=\"robots\"[^>]*\bnoindex\b", re.I)
 
 
 class ContentService:
@@ -109,6 +113,22 @@ def page_path(path):
     return "/" if path in ("", "/index") else path
 
 
+def site_pages():
+    """Every page that has a file here, and whether its code hides it from search engines."""
+    files = ROOT.glob("[!.]*.html")
+    return {page_path("/" + file.name): bool(NOINDEX.search(file.read_text(encoding="utf-8"))) for file in files}
+
+
+def own_robots_txt():
+    return f"User-agent: *\nDisallow:\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+
+
+def own_sitemap(pages):
+    urls = "".join(f"<url><loc>{escape(SITE_URL + quote(path))}</loc></url>\n" for path, hidden in pages if not hidden)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+
+
 class SiteHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
@@ -121,8 +141,10 @@ class SiteHandler(SimpleHTTPRequestHandler):
         url = urlsplit(self.path)
         path = unquote(url.path)
 
-        if path in ("/robots.txt", "/sitemap.xml"):
-            return self.send_site_file(path)
+        if path == "/robots.txt":
+            return self.send_robots_txt()
+        if path == "/sitemap.xml":
+            return self.send_sitemap()
         if path.startswith("/media/"):
             return self.send_picture(path)
 
@@ -138,9 +160,12 @@ class SiteHandler(SimpleHTTPRequestHandler):
             return super().do_HEAD()
         return super().do_GET()
 
+    def wants_newest(self):
+        """A browser's hard refresh and the SEO check ask for the newest version."""
+        return "no-cache" in self.headers.get("Cache-Control", "")
+
     def send_page(self, path, file, is_article):
-        # A browser's hard refresh and the SEO check ask for the newest version.
-        page = content.page(path, skip_cache="no-cache" in self.headers.get("Cache-Control", ""))
+        page = content.page(path, self.wants_newest())
         html = file.read_text(encoding="utf-8")
         if page is None:
             # Without the service, an article address only has the "try again" text to show.
@@ -149,14 +174,19 @@ class SiteHandler(SimpleHTTPRequestHandler):
             return self.redirect(page["redirect"])
         self.send_body(page["status"], "text/html; charset=utf-8", fill_page(html, page).encode())
 
-    def send_site_file(self, path):
-        query = ""
-        if path == "/sitemap.xml":
-            query = "?pages=" + quote(",".join(sorted(page_path("/" + file.name) for file in ROOT.glob("[!.]*.html"))))
-        answer = content.get("/public" + path + query)
-        if answer is None and path == "/robots.txt":
-            # Google stops visiting a site whose robots.txt answers 503. 404 means: everything may be visited.
-            return self.send_error(404)
+    def send_robots_txt(self):
+        answer = content.get("/public/robots.txt", self.wants_newest())
+        if answer is None or answer[0] != 200:
+            return self.send_body(200, "text/plain; charset=utf-8", own_robots_txt().encode())
+        self.send_answer(answer)
+
+    def send_sitemap(self):
+        pages = sorted(site_pages().items())
+        names = quote(",".join(path for path, _ in pages))
+        hidden_names = quote(",".join(path for path, hidden in pages if hidden))
+        answer = content.get(f"/public/sitemap.xml?pages={names}&hidden={hidden_names}", self.wants_newest())
+        if answer is None or answer[0] != 200:
+            return self.send_body(200, "application/xml; charset=utf-8", own_sitemap(pages).encode())
         self.send_answer(answer)
 
     def send_picture(self, path):
@@ -169,8 +199,6 @@ class SiteHandler(SimpleHTTPRequestHandler):
             self.send_error(503)
 
     def send_answer(self, answer, immutable=False):
-        if answer is None:
-            return self.send_error(503)
         status, content_type, body = answer
         if status != 200:
             return self.send_error(status)

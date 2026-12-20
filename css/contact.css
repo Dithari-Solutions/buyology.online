@@ -1,0 +1,41 @@
+/* Contact page only. Colours and fonts come from the shared Webflow stylesheet. */
+
+.contact-intro {
+  justify-self: center;
+  max-width: 42rem;
+  margin-bottom: 5rem;
+  text-align: center;
+}
+
+.contact-intro p {
+  margin: 1.5rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.contact-intro p + p {
+  margin-top: 1rem;
+}
+
+.contact-intro a {
+  text-decoration: underline;
+}
+
+@media (max-width: 991px) {
+  .contact-intro {
+    align-self: flex-start;
+    margin-bottom: 0;
+    text-align: left;
+  }
+
+  .contact-intro p {
+    text-wrap: wrap;
+  }
+}
+
+@media (max-width: 479px) {
+  .contact-intro p {
+    font-size: 1.0625rem;
+  }
+}

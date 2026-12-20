@@ -16,6 +16,14 @@
   line-height: 1.5;
 }
 
+.post-hero p + p {
+  margin-top: 1rem;
+}
+
+.post-hero a {
+  text-decoration: underline;
+}
+
 .blog {
   min-height: 50vh;
   padding: 0 4rem 7rem;
